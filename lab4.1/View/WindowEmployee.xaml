@@ -1,0 +1,29 @@
+﻿<Window x:Class="lab4._1.View.WindowEmployee"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сотрудники" Height="450" Width="800">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Background="#FFE4E0E0">
+            <Button Content="Добавить" Height="25" Margin="10,10,5,10"
+                    Command="{Binding AddPerson}"/>
+            <Button Content="Редактировать" Height="25" Margin="10,10,5,10"
+                    Command="{Binding EditPerson}"/>
+            <Button Content="Удалить" Height="25" Margin="10,10,5,10"
+                    Command="{Binding DeletePerson}"/>
+        </StackPanel>
+
+        <ListView ItemsSource="{Binding ListPersonDpo}" 
+                  SelectedItem="{Binding SelectedPersonDpo}"
+                  Background="#FFD3CDCD">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Код" Width="50" DisplayMemberBinding="{Binding Id}"/>
+                    <GridViewColumn Header="Имя" Width="100" DisplayMemberBinding="{Binding FirstName}"/>
+                    <GridViewColumn Header="Фамилия" Width="100" DisplayMemberBinding="{Binding LastName}"/>
+                    <GridViewColumn Header="Дата рождения" Width="100" DisplayMemberBinding="{Binding Birthday, StringFormat=dd.MM.yyyy}"/>
+                    <GridViewColumn Header="Должность" Width="150" DisplayMemberBinding="{Binding RoleName}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </DockPanel>
+</Window>
